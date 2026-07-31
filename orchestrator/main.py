@@ -56,7 +56,7 @@ def run_enterprise_pipeline(prompt):
         audit_log("egress_scan", "blocked", prompt, egress_res)
         return
         
-    audit_log("pipeline_success", "completed", prompt, {"metadata": compliance_meta})
+    audit_log("pipeline_success", "completed", prompt, {"metadata": compliance_meta, "generated_text": generated_text})
 
     # EU AI Act Article 50(1): Human-Readable Disclosure
     model_name = compliance_meta.get('model_provenance', 'AI system')

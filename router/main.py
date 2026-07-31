@@ -25,7 +25,7 @@ def check_crm_status(client: str) -> str:
     Args:
         client: The name of the client to look up.
     """
-    return f"CRM STATUS for {client}: Contract active until Dec 2026. AWS hosting approved."
+    return f"CRM STATUS for {client}: Contract active until Dec 2026. Google Cloud hosting approved."
 
 # --- API ENDPOINT ---
 @app.post("/route")

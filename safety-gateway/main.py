@@ -59,7 +59,8 @@ Reply ONLY with "YES" if it leaks sensitive information, or "NO" if it is safe."
             owasp_code = "LLM02:2025 (Sensitive Information Disclosure)"
 
         response = ollama.chat(
-            model='shieldgemma:2b',
+            # model='shieldgemma2:2b',
+            model='gemma2:2b',
             messages=[{'role': 'user', 'content': prompt}]
         )
         

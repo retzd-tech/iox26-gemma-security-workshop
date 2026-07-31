@@ -87,7 +87,7 @@ if prompt := st.chat_input("Ask about internal corporate data..."):
                 st.stop()
             
             status.update(label="Pipeline Completed Successfully", state="complete", expanded=False)
-            audit_log("pipeline_success", "completed", prompt, {"metadata": compliance_meta})
+            audit_log("pipeline_success", "completed", prompt, {"metadata": compliance_meta, "generated_text": generated_text})
 
         # --- EU AI ACT COMPLIANCE FORMATTING ---
         # Article 50(1): Human-readable disclosure
