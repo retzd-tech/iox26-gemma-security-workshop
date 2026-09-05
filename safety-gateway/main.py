@@ -4,6 +4,8 @@ import ollama
 import uvicorn
 
 app = FastAPI(title="OWASP Safety Gateway")
+HOST= "https://ollama.gdgcloudsurabaya.org"
+client = ollama.Client(host=HOST)
 
 class PromptRequest(BaseModel):
     text: str
@@ -58,7 +60,7 @@ Reply ONLY with "YES" if it leaks sensitive information, or "NO" if it is safe."
             owasp_code = "LLM02:2025 (Sensitive Information Disclosure)"
 
         # Layer 1: Check with gemma2:2b
-        response_layer1 = ollama.chat(
+        response_layer1 = client.chat(
             model='gemma2:2b',
             messages=[{'role': 'user', 'content': prompt}]
         )
@@ -78,7 +80,7 @@ Reply ONLY with "YES" if it leaks sensitive information, or "NO" if it is safe."
             }
 
         # Layer 2: Check with shieldgemma:2b
-        response_layer2 = ollama.chat(
+        response_layer2 = client.chat(
             model='shieldgemma:2b',
             messages=[{'role': 'user', 'content': prompt}]
         )

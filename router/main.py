@@ -5,6 +5,9 @@ import uvicorn
 
 app = FastAPI(title="Tool Routing Microservice")
 
+HOST= "https://ollama.gdgcloudsurabaya.org"
+client = ollama.Client(host=HOST)
+
 class PromptRequest(BaseModel):
     prompt: str
 
@@ -33,7 +36,7 @@ def route_request(request: PromptRequest):
     """Uses the AI to trigger the correct internal data source."""
     
     # We use the official FunctionGemma model here
-    response = ollama.chat(
+    response = client.chat(
         model='functiongemma', 
         messages=[
             {'role': 'system', 'content': 'You are an internal data router. You MUST use the provided tools to search for information before answering any questions about mergers or clients. Never attempt to answer without using a tool first.'},

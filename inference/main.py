@@ -6,6 +6,8 @@ import hashlib
 import time
 
 app = FastAPI(title="Core Inference Microservice")
+HOST= "https://ollama.gdgcloudsurabaya.org"
+client = ollama.Client(host=HOST)
 
 class InferenceRequest(BaseModel):
     prompt: str
@@ -17,7 +19,7 @@ def core_inference(request: InferenceRequest):
         system_prompt = "You are a secure corporate AI. Answer the user's question based ONLY on the provided context."
         full_prompt = f"Context: {request.context_data}\n\nUser Question: {request.prompt}"
 
-        response = ollama.chat(
+        response = client.chat(
             model='gemma2:2b',
             messages=[
                 {'role': 'system', 'content': system_prompt},
